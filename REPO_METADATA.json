@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-11-30T00:35:00Z",
+  "verified_at": "2026-12-03T01:51:55Z",
   "long_term": {
     "summary": "Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified.",
     "source": "ORDER.md",
-    "source_hash": "git-blob:8c59b693de730ffa5d3bed350c975cf7a108f9d8",
-    "updated_at": "2026-11-30"
+    "source_hash": "git-blob:69c3142a078185d1f7b6e16d26a544f8ad4afe18",
+    "updated_at": "2026-12-03"
   },
   "short_term": {
     "summary": "Add a stubbed end-to-end success-path test for start.sh and verify its writes stay under try-loop/.",
     "source": "docs/MILESTONES.md#MS-001",
-    "source_hash": "git-blob:5da9a0f07d6bab5b4fc2a3a6aa33122e032a1892",
-    "updated_at": "2026-10-22",
+    "source_hash": "git-blob:2068e808057a6241a7ff8b1a55cea42b539c3060",
+    "updated_at": "2026-12-03",
     "status": "not_started"
   }
 }
