@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-03T01:51:55Z",
+  "verified_at": "2026-12-06T15:41:06Z",
   "long_term": {
     "summary": "Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified.",
     "source": "ORDER.md",
-    "source_hash": "git-blob:69c3142a078185d1f7b6e16d26a544f8ad4afe18",
+    "source_hash": "git-blob:76dfca0ad5350ed411b44e6c4b867c3c138a840d",
     "updated_at": "2026-12-03"
   },
   "short_term": {
