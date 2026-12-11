@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "name": "python",
+      "markers": [
+        "run_loop.py",
+        "tests/test_run_loop.py"
+      ]
+    }
+  ],
+  "generated": {
+    "by": "repo-env-scan/v1",
+    "at": "2026-12-11",
+    "evidence": [
+      "run_loop.py",
+      "start.sh",
+      "tests/test_run_loop.py"
+    ]
+  }
+}
