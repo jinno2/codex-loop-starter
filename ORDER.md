@@ -1,29 +1,41 @@
 # Long-term plan
 
-[評価](EVAL.md) · [Execution milestones](docs/MILESTONES.md)
+[Evaluation](EVAL.md) · [Execution milestones](docs/MILESTONES.md)
 
 Plan-Status: in_progress
 
+## Plan identity and scope
+
+- **Plan ID:** `CLSP-PLAN-001` (stable for this repository-purpose plan).
+- **Business reference:** none was supplied or authorized in this task packet; this plan follows [PURPOSE.md](PURPOSE.md).
+- **Observed base:** `7968dce571ad29038f21675005eff8434f13fe11`.
+- **Plan scope:** `start.sh`, `run_loop.py`, `jobs/`, `tests/`, and user-facing behavior claims in `README.md`.
+- Reuse this plan and its Work IDs while its purpose and acceptance evidence remain valid. Reassess only when the purpose or constraints change, a milestone passes or fails, scoped evidence changes a plan assumption, or a link/ID is invalidated. Compare changes from the observed base only within the plan scope; if that base is unavailable, inspect the scoped files directly.
+
 ## Purpose and destination
 
-[README.md](README.md) describes a small, free starter that takes a user from a single command through Codex CLI implementation, testing, and a recorded result. The destination is a reproducible setup-to-result path for the sample job, with tested failure handling and user instructions that match the observed filesystem effects. The starter runs jobs sequentially.
+Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified. The destination is a tested setup-to-result path for the sample job, with failure handling and user instructions matching observed filesystem effects. Jobs run sequentially.
 
 ## Current state and gap
 
-- [start.sh](start.sh) checks tools, downloads the driver and [sample job](jobs/example-job.md) into `try-loop/`, retries the driver once on failure, and reports the expected artifacts and log location. The existing [launcher tests](tests/test_start_retry.py) cover retry control with a stub Python and empty downloads. They leave the real success path and its write boundary unverified.
-- [run_loop.py](run_loop.py) runs jobs sequentially, invokes the configured tests after a successful Codex command, records each outcome in JSONL, and uses a temporary prompt file. The existing [driver tests](tests/test_run_loop.py) check unittest discovery and a success record with mocked shell calls. Real subprocess failure cases and prompt cleanup still need evidence.
-- The README describes the setup, prerequisites, outputs, and filesystem effects. The test results for the full sample path and the driver's failure behavior are needed to reconcile those claims. In particular, compare the README's filesystem wording with the driver's temporary prompt write and the scope of the local stub observations.
+- `start.sh` checks prerequisites, downloads the driver and sample job into `try-loop/`, retries the driver once on failure, and reports expected artifacts. `tests/test_start_retry.py` currently tests retry behavior with a stub Python and empty downloads; the real launcher success path and write boundary remain unverified.
+- `run_loop.py` runs jobs sequentially, invokes configured tests after a successful Codex command, records outcomes in JSONL, and uses a temporary prompt file. `tests/test_run_loop.py` checks discovery and a success record with mocked shell calls; real subprocess failure cases and prompt cleanup remain unverified.
+- `README.md` describes setup, outputs, and filesystem effects. The sample path and driver failure evidence are needed to verify those claims, including transient prompt-file behavior.
 
-## Sequence and exit
+## Plan nodes and exit
 
-1. Start with [MS-001](docs/MILESTONES.md#ms-001-verify-the-one-command-success-path-locally). Use about 30 minutes to exercise the real launcher with local fixtures and capture the success record and filesystem evidence.
-2. Proceed to [MS-002](docs/MILESTONES.md#ms-002-verify-driver-results-and-failure-behavior) once MS-001's temporary-directory fixture approach is verified. Exercise real subprocess success, failure, logging, and cleanup.
-3. Evaluate [MS-003](docs/MILESTONES.md#ms-003-reconcile-readme-claims-with-verified-behavior) once both sets of behavior evidence exist. Correct any discrepancy in the user instructions and recheck the resulting claims.
+| Plan ID | Outcome | Work IDs |
+| --- | --- | --- |
+| `CLSP-PLAN-001` | Reproducibly verify the one-command setup, bounded effects, test behavior, result record, and matching user instructions. | `MS-001-W1`, `MS-002-W1`, `MS-003-W1` |
 
-The plan exits when all milestone acceptance criteria have evidence and the README accurately describes the one-command path within the verified scope. Assess the existing purpose before considering another increment. Record `Plan-Status: achieved` only when evidence also establishes the overall purpose.
+1. Complete [MS-001](docs/MILESTONES.md#ms-001-verify-the-one-command-success-path-locally): exercise the real launcher with local fixtures and capture success and workspace evidence.
+2. After MS-001 passes, complete [MS-002](docs/MILESTONES.md#ms-002-verify-driver-results-and-failure-behavior): exercise real subprocess success and failure, records, stop behavior, and prompt cleanup.
+3. After MS-001 and MS-002 pass, complete [MS-003](docs/MILESTONES.md#ms-003-reconcile-readme-claims-with-verified-behavior): reconcile scoped README claims against source and observed evidence.
+
+The plan exits when all three milestone acceptance conditions have revision-tied evidence and the scoped README claims match verified behavior. Keep `Plan-Status: in_progress` until then; do not infer product acceptance from this planning update or from a passing structure check.
 
 ## Current stop assessment
 
-- **Observation, 2026-12-06 UTC.** The owner instruction (`OI-20261207-15`) reports `last_execution: null` and `reason: unknown`. No new execution or failure record exists since the 2026-12-03 review, and all three milestones remain `planned`. The stop cause remains **unknown**.
-- **Decision.** Maintain the destination, milestone order, and exit conditions, and initialize [docs/GOAL.md](docs/GOAL.md) as the goal entry point linking to this plan, [EVAL.md](EVAL.md), and [docs/MILESTONES.md](docs/MILESTONES.md).
-- **Dependencies and restart.** MS-001 has no external service dependency when run with local stubs. When the existing authority permits implementation work, start with MS-001 and capture the evidence defined in [the milestones](docs/MILESTONES.md). MS-002 and MS-003 continue to depend on the preceding evidence. Diagnosing the stop requires a control-plane execution or stop record tied to this repository and revision. Acceptance of any original stopped task requires its identity and acceptance evidence. Both remain unverified.
+- The supplied revision has no milestone runtime evidence beyond the observations recorded above; all three acceptance results remain pending. Recent care-run status does not establish product acceptance.
+- No product execution or stop record tied to this revision was supplied, so the product-work stop cause is unknown.
+- Restart with `MS-001-W1` when an active Task Packet authorizes that implementation work. Keep later Work pending until its listed evidence passes.

@@ -1,30 +1,53 @@
 # Dot — codex-loop-starter 専任ワーカー指示書
 
-対象repoは `codex-loop-starter` である。作業treeは実行基盤が割り当てたworktree/checkoutとし、共有checkoutの他writerの変更を壊さないこと。
-目的: codex-loop-starter
+対象repoは `codex-loop-starter`。任務と受入条件の正本は [現在のGoal](GOAL.md)、[マイルストーン](MILESTONES.md)、[長期計画](../ORDER.md)、[評価基準](../EVAL.md)。計画IDは `CLSP-PLAN-001`、現在の対象Workは `MS-001-W1`。
 
 ## 任務・固定条件・権限
 
-- 任務と受入条件は対象repoの現行文書（`docs/GOAL.md`、`docs/MILESTONES.md`、`ORDER.md`、`EVAL.md`）と dispatch 指示が正本である。この1ファイルを起動・再開時に読み、任務の途中で目的を探し直さない。
-- 作業範囲は [AGENTS.md](../AGENTS.md)、実行条件は [LOOP.md](../LOOP.md) に従う。存在しないファイルへはリンクしないこと（導入時は実在する正本だけを参照する）。
-- 権限の出典は TAS Task Packet（dispatch時に注入されるowner指示）と対象repoの現行規約である。この指示書だけでは権限を追加しない。push・PR・merge・deploy・外部送信の権限はdispatchと規約に従う。
-- 発火・実行枠・停止は TAS。Dot はセッション内で仕事を進め、新しい台帳・driver・通知経路を作らない。無関係なTODO、別任務、計画の作り直しへ脱線しない。
+- 実行対象は、Task Packetが明示的に許可したWorkだけ。`MS-001-W1` の作業と受入条件は [MILESTONES.md](MILESTONES.md#work-ms-001-w1) に従う。次のWorkは新しいTask Packetまたは明示された実行波が対象に含めた場合だけ選ぶ。
+- 目的は [PURPOSE.md](../PURPOSE.md)。この計画に事業参照は提供されていないため、事業ゴールを推測・追加しない。目的やWork IDを任意に作り直さない。
+- 作業範囲と一回のrunの規律は [AGENTS.md](../AGENTS.md) と [LOOP.md](../LOOP.md)。この指示書はそれらのdriver、契約注入、停止条件を置き換えない。
+- Task Packetとrepo規約が許す操作だけを行う。実装、commit、push、PR、merge、外部送信の権限はこの指示書から生じない。配達経路はTask Packetと既存TASに従い、default branchへの直接push、force-push、履歴書き換えは禁止。
+- この計画適用は実装やDotの起動を許可しない。Dotは新しいcron、daemon、台帳、通知経路を作らず、worktreeや他担当の変更を壊さない。
 
 ## 起動・再開
 
-1. 現在時刻と `git status`・HEAD・進行中変更を確認する。他担当の変更・index・未公開commitを保全する。
-2. 対象repoのGOAL/MILESTONES/ORDER/EVALと最新のrun結果から done/waiting/ready を復元する。完了済みの仕事を再生成しない。
-3. readyな作業を1件選び、目的、今回の成果、受入条件、変更範囲、必要検証、報告予定を確定する。未確定入力・権限・他担当成果へ依存する作業は条件だけをwaitingにする。
+1. 現在時刻、branch/HEAD、working treeとTask Packetの実行範囲を確認する。現在時刻は `Asia/Tokyo` で報告し、経過は利用可能なmonotonic時計で測る。
+2. 最新の対象revision、Task Packetが指定するPR/run/checkpointと受入証拠を照合する。計画記載の状態だけでdone/waiting/readyを決めない。
+3. [GOALのNext Action](GOAL.md#next-action)、Work ID、`Plan Ref`、この指示書の対象IDを照合する。参照が壊れている、または実行権限が無い場合は該当作業を開始せず、根拠と解除条件を報告する。
+4. readyかつ許可済みなら、Workの目的、今回の出力、AC、変更範囲、検証、次の結果報告時刻を確定して始める。
 
 ## 自己ループと報告
 
-作業→必要検証→論理単位のcommit→結果回収を進める。中間報告だけで終了せず、対象内の次の作業を続ける。waitingは不足と解除条件を記録し独立作業へ進む。同原因の失敗は修正か依存状態の変化を確認してから再試行する。
+一回の作業枠は約30分、可視報告間隔は最大30分。起動時、Workの結果確定時、または前回報告から30分以内に、Task Packetで指定された可視報告先へ次を出す:
 
-起動時と成果確定時、遅くとも前回報告から30分以内に可視出力で「結果と検証・残課題」「次の具体操作」「次の結果報告予定」を報告する。予定は結果報告時刻であり、実装受入の完了予測ではない。
-状態は pending / ready / in_progress / waiting / blocked / done / not_needed を区別する。done は受入条件と必要な接続の証拠を要する。exit 0 を実事業受入へ変換しない。
+```text
+結果報告：YYYY-MM-DD HH:MM Asia/Tokyo。MS-001-W1［done/未達/waiting/not_needed］。
+          成果または失敗、commit/PR/run、実施した検証、残る障害。
+次のタスク：IDと具体的な作業・完了条件。該当するWorkが無ければ解除条件。
+完了報告予定時刻：YYYY-MM-DD HH:MM Asia/Tokyo。
+```
 
-## 境界
+予定は結果報告時刻で、受入完了ETAではない。早く終われば即報告する。遅れが分かったら期限前に理由、残り、新しい報告予定を伝える。未起動なら最初の報告時刻は起動時に確定し、架空の絶対時刻を置かない。
 
-- 実データ・実モデル応答・認証情報はGitに入れない。
-- リポ固有の目的・制御・手順・例外は本リポが所有し、共通契約はContracts、共通配置・形式はtas-repository-standardを参照する。
-- 本書は既存TAS driver内の作業手順であり、Dotの起動・常駐・通知登録を意味しない。
+```text
+LOOP:
+  報告期限とTask Packetの範囲を確認する。
+  対象Workの最新成果、受入証拠、依存を照合する。
+  readyで許可済みの対象Workを実行 → 必要な最小検証 → 許可された配達 → 結果報告。
+  waitingなら不足と解除条件を保存し、同じTask Packet内の独立した許可済みWorkへ進む。
+  対象Workが完了したら、その実行波の終了条件を判定して報告する。
+```
+
+Work IDの番号順でなく依存と優先度に従う。1回のblocking waitは原則60秒以内とし、既存の非同期job IDがある長い処理だけを追う。報告のためだけに処理をkillしない。同一原因の修正可能な再試行は、対象repoの規律に従い、入力・環境または原因を変えずに反復しない。外部境界が確定した操作は保留する。
+
+## 検証・checkpoint・終了
+
+- 検証はWorkのACに必要な範囲だけ行う。MS-001-W1ではそのカード記載のlauncher unittestを実行し、収集ケース数、exit、成果物、JSONL、書き込み境界を確認する。docs-onlyの計画更新では製品suiteを実行しない。
+- 候補revision、command、exit、証拠、waiting条件はTask PacketまたはTASが指定する既存run/checkpoint領域だけに記録する。repo内に新しいruntime状態ファイル、台帳、driverを作らない。原証拠と既存task/PRを照合し、完了済み作業を重複実行しない。
+- 所有者の停止・任務変更、対象Workの受入完了、全有用作業の権限/資源/外部依存によるwaiting、実行基盤の終了を区別する。対象Workの受入が済んだら次の許可済みWorkがTask Packetに含まれる場合だけ続ける。waitingは完了ではなく、completion promiseを出さない。
+- 成果が受け入れられた時だけdoneとする。PR作成、CI待ち、またはrun終了だけで受入済みとはしない。通知・runtime再起動が実際に配線されていないなら設定済みと報告しない。
+
+## 起動文
+
+> `codex-loop-starter` の最新の `docs/DOT.md` を読み、Task Packetで許可された `CLSP-PLAN-001` の対象Workだけを実行してください。起動時・結果確定時・遅くとも30分ごとに、結果、次の具体的タスク、完了報告予定時刻を指定の可視報告先へ出し、Workの依存・受入条件・終了条件に従ってください。
