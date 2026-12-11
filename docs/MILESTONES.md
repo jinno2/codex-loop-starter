@@ -11,6 +11,12 @@ Status: planned
 Depends: Local shell and Python with temporary-directory fixtures.
 Next: In about 30 minutes, wire stub curl to the checked-in driver and sample job and stub Codex to write deterministic sample and test files. Run the real launcher with real Python, then assert the output, JSONL record, and workspace listing.
 
+### Work MS-001-W1
+
+Status: ready
+Task: Add a success-path case to `tests/test_start_retry.py` that runs the real `start.sh` with a stub `curl` serving the checked-in `run_loop.py` and `jobs/example-job.md`, and a stub `codex` writing deterministic sample and test files; record the result in the MS-001 Evidence line.
+Acceptance: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` collects and passes the new case; it asserts the success message, sample artifacts, a successful `try-loop/results/log.jsonl` record, and no new paths outside `try-loop/` in the temporary workspace.
+
 ## MS-002: Verify driver results and failure behavior
 
 Outcome: Local subprocess cases cover successful job execution, failure handling, result records, and temporary prompt cleanup.

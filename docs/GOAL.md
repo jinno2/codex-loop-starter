@@ -14,5 +14,4 @@
 
 ## Next Action
 
-1. `tests/test_start_retry.py` に、チェックイン済みの `run_loop.py` と `jobs/example-job.md` を返すスタブ `curl` および決定論的出力を行うスタブ `codex` を用いたテストを追加する。
-2. `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` を実行し、出力・JSONL 記録・一時ワークスペースの前後差分を `docs/MILESTONES.md` の MS-001 Evidence に記録する。
+Milestone Work: [MS-001-W1](MILESTONES.md#work-ms-001-w1)
