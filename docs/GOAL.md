@@ -13,4 +13,4 @@
 
 ## Next Action
 
-Milestone Work: [MS-001-W1](MILESTONES.md#work-ms-001-w1) · Plan Ref: `CLSP-PLAN-001` · Status: ready
+Milestone Work: [MS-001-W1](MILESTONES.md#work-ms-001-w1)
