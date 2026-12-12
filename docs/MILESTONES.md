@@ -24,16 +24,8 @@ Next: [MS-001-W1](#work-ms-001-w1).
 ### Work MS-001-W1
 
 Status: ready
-Task: Add a success-path test in `tests/test_start_retry.py`. Run the real `start.sh` and Python in a temporary workspace; have stub `curl` serve the checked-in `run_loop.py` and `jobs/example-job.md`, and stub `codex` create deterministic sample and test files. Record observed results in the MS-001 Evidence line.
-Plan Ref: CLSP-PLAN-001
-Goal/output: A passing regression case for launcher success and its write boundary.
-Inputs and scope: `start.sh`, `run_loop.py`, `jobs/example-job.md`, and `tests/test_start_retry.py`; temporary workspace only.
-Acceptance: The named unittest command collects and passes the new case; assertions cover success output, expected artifacts, successful JSONL record with test exit 0, and no paths added outside `try-loop/`.
-Verification/evidence: Run the named test command; preserve the observed assertions and result in this card's MS-001 Evidence line.
-Depends: None; requires local shell and Python. No network or real Codex invocation.
-Owner/write boundary: Repository worker under the active Task Packet; edit only the test and this card's evidence.
-Wait/failure/restart: Keep status waiting if fixture prerequisites or authorization are missing. On failure, record the failing assertion and retry only after changing the cause; reuse the Work ID.
-Conditional not-needed: Not applicable; the sample success path is part of the stated purpose.
+Task: In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
+Acceptance: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` collects and passes the success-path case; it verifies the success message, expected sample artifacts, a successful `try-loop/results/log.jsonl` record with test exit 0, and no added paths outside `try-loop/` in the temporary workspace.
 
 ## MS-002: Verify driver results and failure behavior
 
