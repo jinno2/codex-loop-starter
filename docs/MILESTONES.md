@@ -14,8 +14,8 @@ Every work card below refers to this plan. Status is current planning state: `re
 
 ## MS-001: Verify the one-command success path locally
 
-Outcome: The real `start.sh` success path produces the sample result, and a collected test verifies the workspace write boundary.
-Acceptance: Run `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` with the success-path case collected. Confirm the success message, expected sample artifacts, a successful `try-loop/results/log.jsonl` entry with a passing test command, and a before/after listing showing no added paths outside `try-loop/` in the temporary workspace.
+Outcome: The real `start.sh` success path produces the sample result within the intended workspace boundary.
+Acceptance: The MS-001 work acceptance below passes, showing the sample outputs and successful result record while limiting persistent workspace changes to `try-loop/`.
 Evidence: pending; existing tests cover retry with a stub Python and empty downloads.
 Status: planned
 Depends: Local shell and Python with temporary-directory fixtures.
@@ -24,7 +24,7 @@ Next: [MS-001-W1](#work-ms-001-w1).
 ### Work MS-001-W1
 
 Status: ready
-Task: In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
+Task: [Plan Ref: `CLSP-PLAN-001`] In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
 Acceptance: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` collects and passes the success-path case; it verifies the success message, expected sample artifacts, a successful `try-loop/results/log.jsonl` record with test exit 0, and no added paths outside `try-loop/` in the temporary workspace.
 
 ## MS-002: Verify driver results and failure behavior
