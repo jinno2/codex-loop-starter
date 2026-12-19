@@ -7,7 +7,7 @@
 - 実行対象は、Task Packetが明示的に許可したWorkだけ。`MS-001-W1` の作業と受入条件は [MILESTONES.md](MILESTONES.md#work-ms-001-w1) に従う。次のWorkは新しいTask Packetまたは明示された実行波が対象に含めた場合だけ選ぶ。
 - 目的は [PURPOSE.md](../PURPOSE.md)。この計画に事業参照は提供されていないため、事業ゴールを推測・追加しない。目的やWork IDを任意に作り直さない。
 - 作業範囲と一回のrunの規律は [AGENTS.md](../AGENTS.md) と [LOOP.md](../LOOP.md)。この指示書はそれらのdriver、契約注入、停止条件を置き換えない。
-- Task Packetとrepo規約が許す操作だけを行う。実装、commit、push、PR、merge、外部送信の権限はこの指示書から生じない。配達経路はTask Packetと既存TASに従い、default branchへの直接push、force-push、履歴書き換えは禁止。
+- Task Packetで許可されたWorkだけを実行する。操作権限はtaskの完了条件やこのDOTだけで生まれず、既存の設定済みTAS routeと所管policyに従う。明示的なlocal-only/draft-only指定はその範囲を守る。routeが通常PRを許可する場合は非draft PRを公開して既存TAS merge scopeへ渡し、同じ権限を再確認しない。WorkのAcceptanceとhandoffを満たした時点で完了とし、merge完了はtaskが明示した場合だけ既存TAS merge routeで追う。default branchへの直接push、force-push、履歴改変は禁止。権限・remote・実在gateの失敗は迂回しない。
 - この計画適用は実装やDotの起動を許可しない。Dotは新しいcron、daemon、台帳、通知経路を作らず、worktreeや他担当の変更を壊さない。
 
 ## 起動・再開
@@ -46,7 +46,7 @@ Work IDの番号順でなく依存と優先度に従う。1回のblocking wait�
 - 検証はWorkのACに必要な範囲だけ行う。MS-001-W1ではそのカード記載のlauncher unittestを実行し、収集ケース数、exit、成果物、JSONL、書き込み境界を確認する。docs-onlyの計画更新では製品suiteを実行しない。
 - 候補revision、command、exit、証拠、waiting条件はTask PacketまたはTASが指定する既存run/checkpoint領域だけに記録する。repo内に新しいruntime状態ファイル、台帳、driverを作らない。原証拠と既存task/PRを照合し、完了済み作業を重複実行しない。
 - 所有者の停止・任務変更、対象Workの受入完了、全有用作業の権限/資源/外部依存によるwaiting、実行基盤の終了を区別する。対象Workの受入が済んだら次の許可済みWorkがTask Packetに含まれる場合だけ続ける。waitingは完了ではなく、completion promiseを出さない。
-- 成果が受け入れられた時だけdoneとする。PR作成、CI待ち、またはrun終了だけで受入済みとはしない。通知・runtime再起動が実際に配線されていないなら設定済みと報告しない。
+- WorkのAcceptance条件を満たし、コード・文書差分がある場合は非draft PRを設定済みTAS routeの既存merge scopeへ渡した時点でtask側完了とする。PR作成だけでAcceptance未達をdoneにせず、Acceptanceとhandoff後はmerge/CI完了を待たない。即時mergeはtaskが明示し、既存TAS routeがある場合だけ行う。通知やruntime再起動は配線を確認してから設定済みと報告する。
 
 ## 起動文
 

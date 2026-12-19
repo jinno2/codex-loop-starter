@@ -21,10 +21,12 @@ Status: planned
 Depends: Local shell and Python with temporary-directory fixtures.
 Next: [MS-001-W1](#work-ms-001-w1).
 
+Work mapping: CLSP-PLAN-001 → MS-001-W1.
+
 ### Work MS-001-W1
 
 Status: ready
-Task: [Plan Ref: `CLSP-PLAN-001`] In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
+Task: In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
 Acceptance: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` collects and passes the success-path case; it verifies the success message, expected sample artifacts, a successful `try-loop/results/log.jsonl` record with test exit 0, and no added paths outside `try-loop/` in the temporary workspace.
 
 ## MS-002: Verify driver results and failure behavior
