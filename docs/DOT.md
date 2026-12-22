@@ -1,6 +1,6 @@
 # Dot — codex-loop-starter 専任ワーカー指示書
 
-対象repoは `codex-loop-starter`。任務と受入条件の正本は [現在のGoal](GOAL.md)、[マイルストーン](MILESTONES.md)、[長期計画](../ORDER.md)、[評価基準](../EVAL.md)。計画IDは `CLSP-PLAN-001`、現在の対象Workは `MS-001-W1`。
+対象repoは `codex-loop-starter`。任務と受入条件の正本は [現在のGoal](GOAL.md)、[マイルストーン](MILESTONES.md)、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[評価基準](../EVAL.md)。計画IDは `CLSP-PLAN-001`、現在の対象Workは `MS-001-W1`。
 
 ## 任務・固定条件・権限
 

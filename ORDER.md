@@ -1,6 +1,6 @@
-# Long-term plan
+# Short-term plan
 
-[Evaluation](EVAL.md) · [Execution milestones](docs/MILESTONES.md)
+[Durable plan](docs/GOAL_LONG_TERM.md) · [Evaluation](EVAL.md) · [Execution milestones](docs/MILESTONES.md)
 
 Plan-Status: in_progress
 
@@ -14,7 +14,7 @@ Plan-Status: in_progress
 
 ## Purpose and destination
 
-Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified. The destination is a tested setup-to-result path for the sample job, with failure handling and user instructions matching observed filesystem effects. Jobs run sequentially.
+The durable purpose, destination, and outcomes are owned by [the long-term plan](docs/GOAL_LONG_TERM.md#purpose-and-destination). This ORDER keeps the Plan ID, short-term sequencing, and current stop assessment.
 
 ## Current state and gap
 
@@ -32,7 +32,7 @@ Maintain a one-command Codex starter whose setup, bounded effects, test behavior
 2. After MS-001 passes, complete [MS-002](docs/MILESTONES.md#ms-002-verify-driver-results-and-failure-behavior): exercise real subprocess success and failure, records, stop behavior, and prompt cleanup.
 3. After MS-001 and MS-002 pass, complete [MS-003](docs/MILESTONES.md#ms-003-reconcile-readme-claims-with-verified-behavior): reconcile scoped README claims against source and observed evidence.
 
-The plan exits when all three milestone acceptance conditions have revision-tied evidence and the scoped README claims match verified behavior. Keep `Plan-Status: in_progress` until then; do not infer product acceptance from this planning update or from a passing structure check.
+The exit condition is defined in [the long-term plan](docs/GOAL_LONG_TERM.md#exit). Keep `Plan-Status: in_progress` until then; do not infer product acceptance from this planning update or from a passing structure check.
 
 ## Current stop assessment
 

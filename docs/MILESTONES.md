@@ -1,6 +1,6 @@
 # Execution milestones
 
-[Long-term plan](../ORDER.md) · [Evaluation](../EVAL.md) · [Current goal](GOAL.md) · [Worker instructions](DOT.md)
+[Short-term plan](../ORDER.md) · [Long-term plan](GOAL_LONG_TERM.md) · [Evaluation](../EVAL.md) · [Current goal](GOAL.md) · [Worker instructions](DOT.md)
 
 Plan assessment base: `7968dce571ad29038f21675005eff8434f13fe11`.
 
