@@ -3,9 +3,9 @@
   "verified_at": "2026-12-06T15:41:06Z",
   "long_term": {
     "summary": "Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified.",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:76dfca0ad5350ed411b44e6c4b867c3c138a840d",
-    "updated_at": "2026-12-03"
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:515c756ea16165c63e7463aafb9182b40af3e9d7",
+    "updated_at": "2026-12-22"
   },
   "short_term": {
     "summary": "Add a stubbed end-to-end success-path test for start.sh and verify its writes stay under try-loop/.",
