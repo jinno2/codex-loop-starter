@@ -10,8 +10,8 @@
   "short_term": {
     "summary": "Add a stubbed end-to-end success-path test for start.sh and verify its writes stay under try-loop/.",
     "source": "docs/MILESTONES.md#MS-001",
-    "source_hash": "git-blob:2068e808057a6241a7ff8b1a55cea42b539c3060",
-    "updated_at": "2026-12-03",
+    "source_hash": "git-blob:9813d15dac9033b0d4421d73b908855671713380",
+    "updated_at": "2026-12-27",
     "status": "not_started"
   }
 }
