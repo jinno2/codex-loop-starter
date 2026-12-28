@@ -39,14 +39,14 @@ Test source: `tests/test_start_retry.py` sha256: `b1dfcc2cc092c1448d4d2a028c3401
 
 Outcome: Local subprocess cases cover successful job execution, Codex failure, test failure, result records, default stop behavior, and temporary prompt cleanup.
 Acceptance: Run `python3 -m unittest discover -s tests -p 'test_run_loop.py' -v` with the new cases collected. Verify JSONL fields and exit behavior for success, Codex failure, and test failure, including stopping before the next job and removing prompt files.
-Evidence: pending; current driver tests use mocked shell calls for the success record.
-Status: planned
+Evidence: `python3 -m unittest discover -s tests -p 'test_run_loop.py' -v` passed with 5 tests, including the three real-subprocess cases; see [MS-002 Evidence](#ms-002-evidence).
+Status: complete
 Depends: MS-001-W1 passes (satisfied; see [MS-001 Evidence](#ms-001-evidence)) and its temporary-directory fixture approach is available.
-Next: [MS-002-W1](#work-ms-002-w1), after its dependency passes.
+Next: [MS-003-W1](#work-ms-003-w1), after its dependencies pass.
 
 ### Work MS-002-W1
 
-Status: ready
+Status: done
 Task: Add deterministic real-subprocess cases to `tests/test_run_loop.py` for success, Codex failure, and test failure; verify result records, stop behavior, and prompt cleanup.
 Acceptance: The named unittest command collects and passes all three cases; each case asserts its JSONL status/exit fields, expected continuation or stop behavior, and absence of leftover prompt files.
 
@@ -58,31 +58,39 @@ Inputs and scope: `run_loop.py` and `tests/test_run_loop.py`; temporary director
 Metadata: `REPO_METADATA.json` short_term `source_hash` is `git hash-object docs/MILESTONES.md` at this commit; long_term `source_hash` is `git hash-object docs/GOAL_LONG_TERM.md`.
 Verification/evidence: Run the named command and put its collected case/result summary in this card's MS-002 Evidence line.
 Depends: MS-001-W1 must pass; use its verified temporary-workspace pattern.
-Owner/write boundary: Repository worker under the active Task Packet; edit only the driver test and this card's evidence unless a test exposes a directly related driver defect.
+Owner/write boundary: Repository worker under the active Task Packet; edit only the driver test and this card's evidence unless a test exposes a directly related driver defect. The plan records that carry the MS-002 result (`ORDER.md`, `docs/GOAL.md`, `docs/DOT.md`, `docs/GOAL_LONG_TERM.md`, `REPO_METADATA.json`, `docs/llm-wiki/relations.md`) follow.
 Wait/failure/restart: The MS-001-W1 dependency is satisfied. Preserve failure observations and retry only after changing the cause; reuse the Work ID.
 Conditional not-needed: Not applicable; failure behavior and cleanup are part of the stated purpose.
+
+### MS-002 Evidence
+
+Verification: `python3 -m unittest discover -s tests -p 'test_run_loop.py' -v` — exit 0, 5 tests passed at the final revision of this change (recovered from candidate `2c191d8fb25e52bdd29598a9a06f3d2627ef9ecd` of run 20261228-014933-968980; the raw command output with the final commit SHA is retained in the verification run's proof artifact). The three `RunLoopSubprocessTests` cases ran the checked-in `run_loop.py` as a subprocess over two jobs with a stub `codex` and a real inner `python3 -m unittest` run. Success recorded two `green` records (`codex_exit` 0, `test_exit` 0), exited 0 and continued to the second job. Codex failure recorded one `codex_fail` record (`codex_exit` 7, `test_exit` null), exited 1 and ran neither the test command nor the second job. Test failure recorded one `test_fail` record (`codex_exit` 0, `test_exit` 1), exited 1 and stopped before the second job. Each case confirmed that the temporary prompt file existed during the run and that no prompt file remained afterwards. Real Codex and network behavior remain unobserved (local stubs).
+Test source: `tests/test_run_loop.py` sha256: `318a5ff486007ae446a47430d36714da190b95074d3b87409bfcc83376f3d47b` (`sha256sum tests/test_run_loop.py` at the final revision).
 
 ## MS-003: Reconcile README claims with verified behavior
 
 Outcome: The one-line setup, prerequisites, filesystem description, generated artifacts, and retry guidance match established behavior.
 Acceptance: Compare `README.md` against `start.sh`, `run_loop.py`, `jobs/example-job.md`, and passing MS-001/MS-002 evidence. Run `python3 -m unittest discover -s tests -v`; confirm local references resolve, artifact paths match the tested workspace, and each scoped claim maps to a source or explicit test observation. Keep real Codex/network behavior labeled unobserved when using local stubs.
-Evidence: pending; dependent runtime evidence is not yet present.
+Evidence: pending; MS-001 and MS-002 evidence is available, but no claim-to-source/evidence map has been produced yet.
 Status: planned
-Depends: MS-001-W1 and MS-002-W1 pass.
+Depends: MS-001-W1 and MS-002-W1 pass (both satisfied; see [MS-001 Evidence](#ms-001-evidence) and [MS-002 Evidence](#ms-002-evidence)).
 Next: [MS-003-W1](#work-ms-003-w1), after both dependencies pass.
 
 ### Work MS-003-W1
 
-Status: pending
+Status: ready
 Task: Build a concise claim-to-source/evidence map for the scoped README instructions; correct only claims contradicted by verified behavior and record the result in the MS-003 Evidence line.
+Acceptance: After dependencies pass, the full unittest command passes; local links and artifact paths resolve; every scoped claim has a cited source or test observation; any remaining unobserved real Codex/network behavior is stated as unverified.
+
+## MS-003-W1 supporting details
+
 Plan Ref: CLSP-PLAN-001
 Goal/output: User instructions whose tested and source-backed claims agree with the starter's observed behavior.
 Inputs and scope: `README.md`, `start.sh`, `run_loop.py`, `jobs/example-job.md`, and the MS-001/MS-002 evidence; edit README only when a mismatch is demonstrated.
-Acceptance: After dependencies pass, the full unittest command passes; local links and artifact paths resolve; every scoped claim has a cited source or test observation; any remaining unobserved real Codex/network behavior is stated as unverified.
 Verification/evidence: Run the named full-suite command and record the revision, claim comparison, and result in the MS-003 Evidence line.
-Depends: MS-001-W1 and MS-002-W1 must pass.
+Depends: MS-001-W1 and MS-002-W1 must pass (both satisfied).
 Owner/write boundary: Repository worker under the active Task Packet; keep changes to README and this card's evidence.
-Wait/failure/restart: Keep pending while prerequisite evidence is absent. Record mismatches and their source; resume with this same Work ID after dependencies pass.
+Wait/failure/restart: Prerequisite evidence is present; keep this Work `ready` until an active Task Packet authorizes it. Record mismatches and their source; resume with this same Work ID after dependencies pass.
 Conditional not-needed: Not applicable; matching user instructions are part of the stated purpose.
 
 ## Completion and replanning

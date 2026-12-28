@@ -4,13 +4,13 @@
   "long_term": {
     "summary": "Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified.",
     "source": "docs/GOAL_LONG_TERM.md",
-    "source_hash": "git-blob:a93627b3f7cb129d255c7d535f28126eeb22c141",
+    "source_hash": "git-blob:cff3cfb32bf94f5c00c7505e83423b6a641a29d3",
     "updated_at": "2026-12-28"
   },
   "short_term": {
-    "summary": "Verify driver success and failure outcomes, result records, stop behavior, and prompt cleanup with real subprocesses.",
-    "source": "docs/MILESTONES.md#work-ms-002-w1",
-    "source_hash": "git-blob:58bb5900dde30a49269f10623d39abe92e5697a4",
+    "summary": "Reconcile scoped README claims with source and the verified MS-001/MS-002 behavior.",
+    "source": "docs/MILESTONES.md#work-ms-003-w1",
+    "source_hash": "git-blob:c50a23d9e1b30f1ba2ea65e951eb8ad94b58963f",
     "updated_at": "2026-12-28",
     "status": "not_started"
   }
