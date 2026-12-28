@@ -10,8 +10,8 @@
 
 ## Active Goal
 
-再現可能な一行起動からサンプル成果・テスト・結果記録までの経路を検証する。[計画ID `CLSP-PLAN-001`](../ORDER.md#plan-identity-and-scope) に沿い、最初に `start.sh` 成功経路と `try-loop/` への書き込み境界を受け入れる。
+再現可能な一行起動からサンプル成果・テスト・結果記録までの経路を検証する。[計画ID `CLSP-PLAN-001`](../ORDER.md#plan-identity-and-scope) に沿い、`start.sh` 成功経路と `try-loop/` への書き込み境界の受入は完了した。次にドライバーの成功・失敗処理、記録、後片付けを実サブプロセスで検証する。
 
 ## Next Action
 
-Milestone Work: [MS-001-W1](MILESTONES.md#work-ms-001-w1)
+Milestone Work: [MS-002-W1](MILESTONES.md#work-ms-002-w1)

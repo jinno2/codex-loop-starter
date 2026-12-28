@@ -1,10 +1,10 @@
 # Dot — codex-loop-starter 専任ワーカー指示書
 
-対象repoは `codex-loop-starter`。任務と受入条件の正本は [現在のGoal](GOAL.md)、[マイルストーン](MILESTONES.md)、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[評価基準](../EVAL.md)。計画IDは `CLSP-PLAN-001`、現在の対象Workは `MS-001-W1`。
+対象repoは `codex-loop-starter`。任務と受入条件の正本は [現在のGoal](GOAL.md)、[マイルストーン](MILESTONES.md)、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[評価基準](../EVAL.md)。計画IDは `CLSP-PLAN-001`、現在の対象Workは `MS-002-W1`。
 
 ## 任務・固定条件・権限
 
-- 実行対象は、Task Packetが明示的に許可したWorkだけ。`MS-001-W1` の作業と受入条件は [MILESTONES.md](MILESTONES.md#work-ms-001-w1) に従う。次のWorkは新しいTask Packetまたは明示された実行波が対象に含めた場合だけ選ぶ。
+- 実行対象は、Task Packetが明示的に許可したWorkだけ。`MS-002-W1` の作業と受入条件は [MILESTONES.md](MILESTONES.md#work-ms-002-w1) に従う。次のWorkは新しいTask Packetまたは明示された実行波が対象に含めた場合だけ選ぶ。
 - 目的は [PURPOSE.md](../PURPOSE.md)。この計画に事業参照は提供されていないため、事業ゴールを推測・追加しない。目的やWork IDを任意に作り直さない。
 - 作業範囲と一回のrunの規律は [AGENTS.md](../AGENTS.md) と [LOOP.md](../LOOP.md)。この指示書はそれらのdriver、契約注入、停止条件を置き換えない。
 - Task Packetで許可されたWorkだけを実行する。操作権限はtaskの完了条件やこのDOTだけで生まれず、既存の設定済みTAS routeと所管policyに従う。明示的なlocal-only/draft-only指定はその範囲を守る。routeが通常PRを許可する場合は非draft PRを公開して既存TAS merge scopeへ渡し、同じ権限を再確認しない。WorkのAcceptanceとhandoffを満たした時点で完了とし、merge完了はtaskが明示した場合だけ既存TAS merge routeで追う。default branchへの直接push、force-push、履歴改変は禁止。権限・remote・実在gateの失敗は迂回しない。
@@ -22,7 +22,7 @@
 一回の作業枠は約30分、可視報告間隔は最大30分。起動時、Workの結果確定時、または前回報告から30分以内に、Task Packetで指定された可視報告先へ次を出す:
 
 ```text
-結果報告：YYYY-MM-DD HH:MM Asia/Tokyo。MS-001-W1［done/未達/waiting/not_needed］。
+結果報告：YYYY-MM-DD HH:MM Asia/Tokyo。MS-002-W1［done/未達/waiting/not_needed］。
           成果または失敗、commit/PR/run、実施した検証、残る障害。
 次のタスク：IDと具体的な作業・完了条件。該当するWorkが無ければ解除条件。
 完了報告予定時刻：YYYY-MM-DD HH:MM Asia/Tokyo。
@@ -43,7 +43,7 @@ Work IDの番号順でなく依存と優先度に従う。1回のblocking wait�
 
 ## 検証・checkpoint・終了
 
-- 検証はWorkのACに必要な範囲だけ行う。MS-001-W1ではそのカード記載のlauncher unittestを実行し、収集ケース数、exit、成果物、JSONL、書き込み境界を確認する。docs-onlyの計画更新では製品suiteを実行しない。
+- 検証はWorkのACに必要な範囲だけ行う。MS-002-W1ではそのカード記載のdriver unittestを実行し、成功・Codex失敗・test失敗のJSONL、継続/停止、prompt cleanupを確認する。docs-onlyの計画更新では製品suiteを実行しない。
 - 候補revision、command、exit、証拠、waiting条件はTask PacketまたはTASが指定する既存run/checkpoint領域だけに記録する。repo内に新しいruntime状態ファイル、台帳、driverを作らない。原証拠と既存task/PRを照合し、完了済み作業を重複実行しない。
 - 所有者の停止・任務変更、対象Workの受入完了、全有用作業の権限/資源/外部依存によるwaiting、実行基盤の終了を区別する。対象Workの受入が済んだら次の許可済みWorkがTask Packetに含まれる場合だけ続ける。waitingは完了ではなく、completion promiseを出さない。
 - WorkのAcceptance条件を満たし、コード・文書差分がある場合は非draft PRを設定済みTAS routeの既存merge scopeへ渡した時点でtask側完了とする。PR作成だけでAcceptance未達をdoneにせず、Acceptanceとhandoff後はmerge/CI完了を待たない。即時mergeはtaskが明示し、既存TAS routeがある場合だけ行う。通知やruntime再起動は配線を確認してから設定済みと報告する。
