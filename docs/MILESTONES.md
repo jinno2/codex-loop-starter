@@ -16,18 +16,24 @@ Every work card below refers to this plan. Status is current planning state: `re
 
 Outcome: The real `start.sh` success path produces the sample result within the intended workspace boundary.
 Acceptance: The MS-001 work acceptance below passes, showing the sample outputs and successful result record while limiting persistent workspace changes to `try-loop/`.
-Evidence: pending; existing tests cover retry with a stub Python and empty downloads.
-Status: planned
+Evidence: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` passed with 3 tests, including the real-launcher success path; see [MS-001 Evidence](#ms-001-evidence).
+Status: complete
 Depends: Local shell and Python with temporary-directory fixtures.
-Next: [MS-001-W1](#work-ms-001-w1).
+Next: [MS-002-W1](#work-ms-002-w1), after its dependency passes.
 
 Work mapping: CLSP-PLAN-001 → MS-001-W1.
 
 ### Work MS-001-W1
 
-Status: ready
+Status: done
 Task: In `tests/test_start_retry.py`, add a success-path case that runs the real `start.sh` and Python in a temporary workspace, serves checked-in `run_loop.py` and `jobs/example-job.md` through stub `curl`, and uses stub `codex` to create deterministic sample and test files.
 Acceptance: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` collects and passes the success-path case; it verifies the success message, expected sample artifacts, a successful `try-loop/results/log.jsonl` record with test exit 0, and no added paths outside `try-loop/` in the temporary workspace.
+Owner/write boundary: `tests/test_start_retry.py` and this card's evidence lines; the plan records that carry the MS-001 result (`ORDER.md`, `docs/GOAL.md`, `docs/DOT.md`, `docs/GOAL_LONG_TERM.md`, `REPO_METADATA.json`, `docs/llm-wiki/relations.md`) follow, and `.gitignore` gains only the `output/` entry that keeps transient run proof out of version control.
+
+### MS-001 Evidence
+
+Verification: `python3 -m unittest discover -s tests -p 'test_start_retry.py' -v` — exit 0, 3 tests passed. `test_real_start_success_path_uses_try_loop_only` ran the checked-in launcher with real Python in a temporary workspace, verified the checked-in downloads, the generated sample files, a `green` JSONL record with `test_exit` 0, and no workspace path outside `try-loop/`. Real Codex and network behavior remain unobserved (local stubs).
+Test source: `tests/test_start_retry.py` sha256: `b1dfcc2cc092c1448d4d2a028c340143183507c7fb697129cb40f566dba8abfa` (`sha256sum tests/test_start_retry.py` at this commit).
 
 ## MS-002: Verify driver results and failure behavior
 
@@ -35,21 +41,25 @@ Outcome: Local subprocess cases cover successful job execution, Codex failure, t
 Acceptance: Run `python3 -m unittest discover -s tests -p 'test_run_loop.py' -v` with the new cases collected. Verify JSONL fields and exit behavior for success, Codex failure, and test failure, including stopping before the next job and removing prompt files.
 Evidence: pending; current driver tests use mocked shell calls for the success record.
 Status: planned
-Depends: MS-001-W1 passes and its temporary-directory fixture approach is available.
+Depends: MS-001-W1 passes (satisfied; see [MS-001 Evidence](#ms-001-evidence)) and its temporary-directory fixture approach is available.
 Next: [MS-002-W1](#work-ms-002-w1), after its dependency passes.
 
 ### Work MS-002-W1
 
-Status: pending
+Status: ready
 Task: Add deterministic real-subprocess cases to `tests/test_run_loop.py` for success, Codex failure, and test failure; verify result records, stop behavior, and prompt cleanup.
+Acceptance: The named unittest command collects and passes all three cases; each case asserts its JSONL status/exit fields, expected continuation or stop behavior, and absence of leftover prompt files.
+
+## MS-002-W1 supporting details
+
 Plan Ref: CLSP-PLAN-001
 Goal/output: Regression evidence for driver outcomes and failure cleanup.
 Inputs and scope: `run_loop.py` and `tests/test_run_loop.py`; temporary directories and local stub commands only.
-Acceptance: The named unittest command collects and passes all three cases; each case asserts its JSONL status/exit fields, expected continuation or stop behavior, and absence of leftover prompt files.
+Metadata: `REPO_METADATA.json` short_term `source_hash` is `git hash-object docs/MILESTONES.md` at this commit; long_term `source_hash` is `git hash-object docs/GOAL_LONG_TERM.md`.
 Verification/evidence: Run the named command and put its collected case/result summary in this card's MS-002 Evidence line.
 Depends: MS-001-W1 must pass; use its verified temporary-workspace pattern.
 Owner/write boundary: Repository worker under the active Task Packet; edit only the driver test and this card's evidence unless a test exposes a directly related driver defect.
-Wait/failure/restart: Keep pending until MS-001-W1 passes. Preserve failure observations and retry only after changing the cause; reuse the Work ID.
+Wait/failure/restart: The MS-001-W1 dependency is satisfied. Preserve failure observations and retry only after changing the cause; reuse the Work ID.
 Conditional not-needed: Not applicable; failure behavior and cleanup are part of the stated purpose.
 
 ## MS-003: Reconcile README claims with verified behavior
