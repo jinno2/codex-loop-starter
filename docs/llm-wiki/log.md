@@ -1,0 +1,3 @@
+# Change log
+
+- 2026-12-29: MS-003-W1 completed. Scoped README claims mapped to sources and MS-001/MS-002 evidence in `docs/MILESTONES.md` (MS-003 Evidence); the only verified contradiction (curl missing from the prerequisite list) corrected in `README.md`; real Codex/network behavior remains labeled unverified. Plan `CLSP-PLAN-001` reached its exit; GOAL moved to the waiting shape validated by `tas_autopilot/control_plane/repo_intent.py` (`published_goal_from_files`, `milestone_issue=''`). Evidence: `sha256sum docs/MILESTONES.md docs/GOAL.md docs/DOT.md` recorded in [relations.md](relations.md).

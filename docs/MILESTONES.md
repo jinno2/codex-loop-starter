@@ -71,14 +71,13 @@ Test source: `tests/test_run_loop.py` sha256: `318a5ff486007ae446a47430d36714da1
 
 Outcome: The one-line setup, prerequisites, filesystem description, generated artifacts, and retry guidance match established behavior.
 Acceptance: Compare `README.md` against `start.sh`, `run_loop.py`, `jobs/example-job.md`, and passing MS-001/MS-002 evidence. Run `python3 -m unittest discover -s tests -v`; confirm local references resolve, artifact paths match the tested workspace, and each scoped claim maps to a source or explicit test observation. Keep real Codex/network behavior labeled unobserved when using local stubs.
-Evidence: pending; MS-001 and MS-002 evidence is available, but no claim-to-source/evidence map has been produced yet.
-Status: planned
+Evidence: claim-to-source/evidence map produced and the one contradicted prerequisite claim corrected; see [MS-003 Evidence](#ms-003-evidence).
+Status: complete
 Depends: MS-001-W1 and MS-002-W1 pass (both satisfied; see [MS-001 Evidence](#ms-001-evidence) and [MS-002 Evidence](#ms-002-evidence)).
-Next: [MS-003-W1](#work-ms-003-w1), after both dependencies pass.
 
 ### Work MS-003-W1
 
-Status: ready
+Status: done
 Task: Build a concise claim-to-source/evidence map for the scoped README instructions; correct only claims contradicted by verified behavior and record the result in the MS-003 Evidence line.
 Acceptance: After dependencies pass, the full unittest command passes; local links and artifact paths resolve; every scoped claim has a cited source or test observation; any remaining unobserved real Codex/network behavior is stated as unverified.
 
@@ -90,8 +89,29 @@ Inputs and scope: `README.md`, `start.sh`, `run_loop.py`, `jobs/example-job.md`,
 Verification/evidence: Run the named full-suite command and record the revision, claim comparison, and result in the MS-003 Evidence line.
 Depends: MS-001-W1 and MS-002-W1 must pass (both satisfied).
 Owner/write boundary: Repository worker under the active Task Packet; keep changes to README and this card's evidence.
-Wait/failure/restart: Prerequisite evidence is present; keep this Work `ready` until an active Task Packet authorizes it. Record mismatches and their source; resume with this same Work ID after dependencies pass.
+Wait/failure/restart: Prerequisite evidence was present and the Work completed under an active Task Packet; reuse this Work ID only if new evidence reopens it.
 Conditional not-needed: Not applicable; matching user instructions are part of the stated purpose.
+
+### MS-003 Evidence
+
+Verification: `python3 -m unittest discover -s tests -v` — exit 0, 8 tests passed at the final revision of this change (raw output with the commit SHA retained in the run's proof artifact). Real Codex and network download behavior remain unobserved (local stubs); claims that depend on them are marked unverified below.
+
+Claim map (scoped `README.md` claims → source or test observation):
+
+| README claim | Source / evidence |
+| --- | --- |
+| One-liner downloads and runs `start.sh` from `main` | [start.sh](../start.sh) `BRANCH=main` and the raw URL match `origin` (`jinno2/codex-loop-starter`); `main` and `engineer` branch refs exist on origin (`git ls-remote`); MS-001 exercised the launcher through a stub `curl`. |
+| `try-loop/` is created | start.sh `DIR=try-loop` + `mkdir -p "$DIR/jobs" "$DIR/results"`; MS-001 Evidence confirms the boundary. |
+| Codex implements the sample (character-count tool) | The prompt in `jobs/example-job.md` requests it; real Codex output is unverified (stubs only). |
+| Tests run automatically and are recorded in `try-loop/results/log.jsonl` | `run_loop.py` DEFAULTS (`test_command`, `results_log`) and its post-success test invocation plus JSONL append; MS-002 Evidence confirms the record fields. |
+| Created artifacts are `try-loop/counter.py` (+ `test_counter.py`) | `jobs/example-job.md` requests them and start.sh's completion message reports them; MS-001 verified the paths and message with deterministic stub artifacts. Actual artifact content from real Codex: unverified. |
+| Folder can be deleted after checking | MS-001 Evidence: no added paths outside `try-loop/`. |
+| Prerequisites | Corrected: README claimed two, but start.sh checks `codex`, `python3`/`python`, **and `curl`**, exiting when `curl` is missing; README now lists curl as a third prerequisite. |
+| Windows guidance (WSL / Git Bash) | User guidance; untested on Windows — unverified. |
+| Only `try-loop/` is touched; other files untouched | MS-001 Evidence (stub Codex); `run_loop.py` runs commands with `cwd` set to the `try-loop/` copy; real Codex writes outside the workspace sandbox are unobserved. |
+| Retry guidance | README makes no retry claim; start.sh retries the driver once and the final failure/success messages are covered by `test_retries_once_and_succeeds` and `test_stops_after_two_failures`. |
+
+No other scoped claim contradicted verified behavior, so no other README change was made. The README's linked targets (`raw.githubusercontent.com/.../main/start.sh`, `github.com/openai/codex`, the `engineer` branch) resolve.
 
 ## Completion and replanning
 

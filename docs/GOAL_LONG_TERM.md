@@ -14,7 +14,7 @@ Maintain a one-command Codex starter whose setup, bounded effects, test behavior
 | --- | --- | --- |
 | O1 The real one-command success path is verified inside the `try-loop/` write boundary (`MS-001-W1`). | Local shell and Python with temporary-directory fixtures. | verified; see [MS-001 Evidence](MILESTONES.md#ms-001-evidence) |
 | O2 Driver success, Codex failure, test failure, result records, default stop behavior, and prompt cleanup are verified with real subprocesses (`MS-002-W1`). | O1 | verified; see [MS-002 Evidence](MILESTONES.md#ms-002-evidence) |
-| O3 Scoped README claims match source and verified behavior; real Codex and network behavior stay labeled unobserved (`MS-003-W1`). | O1, O2 | pending |
+| O3 Scoped README claims match source and verified behavior; real Codex and network behavior stay labeled unobserved (`MS-003-W1`). | O1, O2 | verified; see [MS-003 Evidence](MILESTONES.md#ms-003-evidence) |
 
 ## Revision criteria
 

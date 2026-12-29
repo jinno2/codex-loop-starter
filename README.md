@@ -17,10 +17,11 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/jinno2/codex-loop-starte
 - テストが自動で走って、結果が `try-loop/results/log.jsonl` に記録されます
 - できたものは `try-loop/counter.py` — 見て確かめたらフォルダごと削除して大丈夫です
 
-## 必要なもの（2つだけ）
+## 必要なもの（3つだけ）
 
 - [Codex CLI](https://github.com/openai/codex) が入っていて認証済み（`codex login` 済み）
 - python3（macOS ならだいたい入っています）
+- curl（ダウンロードに使います。macOS ならだいたい入っています）
 
 Windows の場合は WSL か Git Bash から上のコマンドを実行してください。
 
