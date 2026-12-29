@@ -4,14 +4,14 @@
   "long_term": {
     "summary": "Maintain a one-command Codex starter whose setup, bounded effects, test behavior, and result record are reproducibly verified.",
     "source": "docs/GOAL_LONG_TERM.md",
-    "source_hash": "git-blob:cff3cfb32bf94f5c00c7505e83423b6a641a29d3",
-    "updated_at": "2026-12-28"
+    "source_hash": "git-blob:3d4df9ff3a1525207fcbf429f7604a5a69b42cc2",
+    "updated_at": "2026-12-29"
   },
   "short_term": {
-    "summary": "Reconcile scoped README claims with source and the verified MS-001/MS-002 behavior.",
-    "source": "docs/MILESTONES.md#work-ms-003-w1",
-    "source_hash": "git-blob:c50a23d9e1b30f1ba2ea65e951eb8ad94b58963f",
-    "updated_at": "2026-12-28",
-    "status": "not_started"
+    "summary": "CLSP-PLAN-001 complete: MS-001-W1 through MS-003-W1 accepted; scoped README claims mapped to sources and test evidence with the corrected curl prerequisite. No ready Work remains; the next wave needs a new authorization.",
+    "source": "docs/ORDER.md#current-stop-assessment",
+    "source_hash": "git-blob:df57d7a5937c6280ef9f27f59f66b90f77c78f8d",
+    "updated_at": "2026-12-29",
+    "status": "blocked"
   }
 }
