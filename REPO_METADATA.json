@@ -9,7 +9,7 @@
   },
   "short_term": {
     "summary": "CLSP-PLAN-001 complete: MS-001-W1 through MS-003-W1 accepted; scoped README claims mapped to sources and test evidence with the corrected curl prerequisite. No ready Work remains; the next wave needs a new authorization.",
-    "source": "docs/ORDER.md#current-stop-assessment",
+    "source": "ORDER.md#current-stop-assessment",
     "source_hash": "git-blob:df57d7a5937c6280ef9f27f59f66b90f77c78f8d",
     "updated_at": "2026-12-29",
     "status": "blocked"
