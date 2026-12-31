@@ -37,14 +37,20 @@ CODEX_STUB_PREFIX = (
 )
 
 
+def fixture_env():
+    return {key: value for key, value in os.environ.items() if key not in ISOLATED_ENV_KEYS}
+
+
 class RunLoopDefaultTests(unittest.TestCase):
+    @patch.dict(os.environ, {"AIHUB_TEST_REPORT_DIR": "outer-reports"})
     def test_default_command_discovers_generated_top_level_test(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "test_counter.py").write_text(
-                "import unittest\n"
+                "import os, unittest\n"
                 "class CounterTests(unittest.TestCase):\n"
                 "    def test_count(self):\n"
+                "        self.assertNotIn('AIHUB_TEST_REPORT_DIR', os.environ)\n"
                 "        self.assertEqual(len('hello'), 5)\n",
                 encoding="utf-8",
             )
@@ -53,6 +59,7 @@ class RunLoopDefaultTests(unittest.TestCase):
                 run_loop.DEFAULTS["test_command"],
                 shell=True,
                 cwd=root,
+                env=fixture_env(),
                 text=True,
                 capture_output=True,
                 check=False,
@@ -160,11 +167,7 @@ class RunLoopSubprocessTests(unittest.TestCase):
                 json.dumps(config), encoding="utf-8"
             )
 
-            env = {
-                key: value
-                for key, value in os.environ.items()
-                if key not in ISOLATED_ENV_KEYS
-            }
+            env = fixture_env()
             env["PATH"] = f"{bindir}{os.pathsep}{os.environ['PATH']}"
             env["TMPDIR"] = str(prompts)
             env["PYTHONIOENCODING"] = "utf-8"
